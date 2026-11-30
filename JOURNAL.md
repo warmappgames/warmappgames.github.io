@@ -27,3 +27,8 @@
 
 - GitHub Pages publishes from the root of `master`. Its registered workflow name is `pages-build-deployment`. The production check listens for successful completion of that workflow on `master`.
 - The check makes live GET requests for the homepage, both legal pages, `app-ads.txt` and a missing URL. It verifies the branded 404 and compares the served ads file with the deployed commit. GitHub Actions annotates every failure with the requested URL and observed response.
+
+## 2026-11-30 — app-ads.txt validation
+
+- Beautiful Jekyll CI checks `app-ads.txt` when the file or its validation changes. Malformed records and exact duplicates fail the check. Capitalization-only matches get line-numbered review warnings because account identifiers can be case-sensitive.
+- The baseline contains 169 seller records, zero exact duplicates, and nine capitalization-only groups. The published seller records were kept as supplied.

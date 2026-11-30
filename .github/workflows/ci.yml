@@ -9,6 +9,18 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
+      - name: Validate app-ads.txt
+        if: github.event_name == 'pull_request' || (github.ref_type == 'branch' && !github.event.deleted)
+        env:
+          APP_ADS_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$APP_ADS_BASE" && "$APP_ADS_BASE" != 0000000000000000000000000000000000000000 ]] &&
+            git fetch --quiet --no-tags --depth=1 origin "$APP_ADS_BASE" &&
+            git diff --quiet "$APP_ADS_BASE" HEAD -- app-ads.txt .github/scripts/validate-app-ads.rb .github/workflows/ci.yml; then
+            echo 'No changes to app-ads.txt or its validation.'
+            exit 0
+          fi
+          ruby .github/scripts/validate-app-ads.rb
       - name: Install dependencies
         run: bundle install && bundle exec appraisal install
       - name: Setup Pages
