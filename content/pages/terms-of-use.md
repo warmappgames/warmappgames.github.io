@@ -1,7 +1,7 @@
 ---
+layout: studio-page
 title: Terms & Conditions
-cover-img: "/assets/img/cover/AFG1500x500.jpeg"
-readtime: true
+permalink: /content/pages/terms-of-use/
 ---
 
 **Last updated: 24 September 2026**

@@ -11,6 +11,8 @@
 
 # Name of website
 title: WarmApp Games
+description: WarmApp Games is an independent mobile game studio and the developer of Tunnel Rush Mania.
+url: https://warmappgames.github.io
 
 # Your name to show in the footer
 author: WarmApp Games
@@ -20,11 +22,11 @@ author: WarmApp Games
 ###############################################
 
 navbar-links:
-  About Us: "aboutme"
-  Our Games: ""
+  About Us: "/aboutme/"
+  Our Games: "/#games"
   Resources:
-    - Privacy Policy: "content/pages/privacy-policy"
-    - terms & Conditions: "content/pages/terms-of-use"
+    - Privacy Policy: "/content/pages/privacy-policy/"
+    - Terms & Conditions: "/content/pages/terms-of-use/"
 
 ################
 # --- Logo --- #
@@ -287,6 +289,8 @@ defaults:
 
 # Exclude these files from production site
 exclude:
+  - 404.html
+  - _posts/
   - CHANGELOG.md
   - CLAUDE.md
   - CNAME

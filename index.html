@@ -1,6 +1,56 @@
 ---
-layout: home
-title:
-subtitle:
-cover-img: ["/assets/img/cover/AFG1500x500.jpeg", "/assets/img/cover/Scr_1.png", "/assets/img/cover/Scr_2.png", "/assets/img/cover/Scr_3.png", "/assets/img/cover/Scr_4.png"]
+layout: studio
+title: Tunnel Rush Mania
+description: Race through neon tunnels in Tunnel Rush Mania, a free first-person arcade runner for Android from WarmApp Games.
+share-img: /assets/img/cover/AFG1500x500.jpeg
+store_url: https://play.google.com/store/apps/details?id=com.warmAppGames.tunnelRushMania
+screenshots:
+  - image: /assets/img/cover/inside-tunnel.webp
+    alt: A glowing orange barrier inside a red tunnel
+  - image: /assets/img/cover/outer-track.webp
+    alt: A blue track that curves past a green triangular obstacle
+  - image: /assets/img/cover/planet-track.webp
+    alt: A track with yellow barriers curving around a planet
 ---
+
+<section class="hero" aria-labelledby="game-title">
+  <div class="hero-art">
+    <img src="{{ page.share-img | relative_url }}" alt="" width="1500" height="500" fetchpriority="high">
+  </div>
+  <div class="container hero-content">
+    <p class="eyebrow">First-person arcade runner</p>
+    <h1 id="game-title">Tunnel Rush <span>Mania</span></h1>
+    <p class="hero-description">Race through neon tunnels and dodge obstacles as the speed builds.</p>
+    <a class="button" href="{{ page.store_url | escape }}">Get it on Google Play</a>
+    <p class="hero-details">Free to download <span aria-hidden="true">·</span> Play offline</p>
+  </div>
+</section>
+
+<section class="container gameplay" id="games" aria-labelledby="gameplay-title">
+  <div class="section-heading">
+    <h2 id="gameplay-title">See the game in action</h2>
+    <p>Tap left or right to dodge barriers, from tight neon tunnels to tracks that wind past planets.</p>
+  </div>
+  <ul class="gallery" aria-label="Gameplay screenshots">
+    {% for screenshot in page.screenshots %}
+    <li>
+      <a href="{{ screenshot.image | relative_url }}"
+         aria-label="View screenshot at full size. {{ screenshot.alt | escape }}">
+        <img src="{{ screenshot.image | relative_url }}" alt="{{ screenshot.alt | escape }}"
+             width="1280" height="720" loading="lazy" decoding="async">
+        <span class="gallery-expand" aria-hidden="true">+</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="container support" id="support" aria-labelledby="support-title">
+  <div class="support-panel">
+    <div>
+      <h2 id="support-title">Game support</h2>
+      <p>Tell us what happened and which device you’re playing on.</p>
+    </div>
+    <a class="button button-secondary" href="mailto:{{ site.social-network-links.email | escape }}">Email support</a>
+  </div>
+</section>

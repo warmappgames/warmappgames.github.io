@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ page.language | default: site.language | default: 'en' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign site_title = page.title | append: ' | ' | append: site.title %}
+  {% assign description = page.description | default: page.intro | default: site.description %}
+  {% assign canonical = page.url | absolute_url | remove: 'index.html' %}
+  <title>{{ site_title | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="theme-color" content="#0e0e16">
+  <link rel="canonical" href="{{ canonical | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  {% if page.share-img %}
+  <meta property="og:image" content="{{ page.share-img | absolute_url | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/studio-mark.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/studio.css' | relative_url }}">
+</head>
+<body>
+  {% assign home = '/' | relative_url %}
+  {% assign about = '/aboutme/' | relative_url %}
+  {% assign privacy = '/content/pages/privacy-policy/' | relative_url %}
+  {% assign terms = '/content/pages/terms-of-use/' | relative_url %}
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="{{ home }}">
+        <img src="{{ '/assets/img/studio-mark.png' | relative_url }}" width="30" height="30" alt="">
+        {{ site.title | escape }}
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ home }}#games">Games</a>
+        <a href="{{ about }}"{% if page.url == '/aboutme/' %} aria-current="page"{% endif %}>Studio</a>
+        <a href="{{ home }}#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ site.title | escape }}</p>
+      <nav aria-label="Legal">
+        <a href="{{ privacy }}"{% if page.url == '/content/pages/privacy-policy/' %} aria-current="page"{% endif %}>Privacy Policy</a>
+        <a href="{{ terms }}"{% if page.url == '/content/pages/terms-of-use/' %} aria-current="page"{% endif %}>Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

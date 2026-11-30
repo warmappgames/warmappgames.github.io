@@ -8,7 +8,9 @@ WarmApp Games' public website (https://warmappgames.github.io) — game pages, a
 
 ## Build, deploy, verify
 
-There is **no working local build**: system Ruby is 2.6 and the Gemfile's dependency tree needs ≥ 3.0; no rbenv/brew Ruby is installed. GitHub Pages' own Jekyll build (legacy branch build from `master`) is the build pipeline — **every push to `master` deploys the live site within ~1 minute**.
+Use Ruby 3.3 to match CI. Run `bundle install && bundle exec appraisal install`, then `JEKYLL_ENV=production bundle exec appraisal jekyll build --future` to build with the repository's Jekyll 3 and 4 appraisals. macOS system Ruby 2.6 is too old. Ruby 3.4 requires gems such as `bigdecimal` that Ruby 3.3 provides by default.
+
+GitHub Pages builds the site from `master`. **Every push to `master` deploys the live site.**
 
 Verification after a push:
 
@@ -37,12 +39,13 @@ Before pushing, cheap local checks: `ruby -ryaml -e 'YAML.load_file("_config.yml
 
 The split that keeps upstream merges nearly conflict-free:
 
-- **Theme internals** (`_layouts/`, `_includes/`, `assets/css/`, `assets/js/`, `feed.xml`, `tags.html`, `404.html`) are upstream's code — keep them pristine. The one exception is `_layouts/home.html`, below.
+- **Theme internals** (the original layouts, includes, styles, scripts, `feed.xml`, `tags.html`, and root `404.html`) are upstream's code. Keep them pristine. The legacy `_layouts/home.html` has an existing customization to hide the post list.
 - **Site content** is everything WarmApp-specific: `_config.yml` values, `index.html`, `aboutme.md`, `content/pages/*.md` (privacy/terms), `app-ads.txt`, `assets/img/` (logos, covers, screenshots).
 
 Key mechanisms that span files:
 
-- **Home page**: `index.html` is only front matter (`layout: home` + `cover-img` carousel list) — it has no body. `_layouts/home.html` wraps the theme's entire blog-posts list in `{% comment %}…{% endcomment %}` so the home page renders just the carousel/navbar. Don't "restore" that block: the `_posts/` in this repo are theme demo leftovers and must not appear. HTML comments cannot be used for this — the theme's markup contains nested `<!-- -->` comments, and Liquid executes inside HTML comments anyway.
+- **Studio pages**: `index.html` uses `_layouts/studio.html`, which provides the shared navigation and footer. About, privacy, terms, and the active 404 page use `_layouts/studio-page.html`, which extends the studio layout. All use `assets/css/studio.css`. Update the game's store URL and screenshots in `index.html` front matter.
+- **Legacy theme content**: The demo `_posts/` and upstream `404.html` are excluded from the published site. `content/pages/not-found.html` supplies the active `/404.html`. Keep the current privacy and terms permalinks and the root `app-ads.txt` route for app-store and ad integrations.
 - **Config toggles**: `title-on-all-pages`, `post_search`, and `edit_page_button` are deliberately `false` to keep the site's pre-v6 appearance. `share-links-active` has no email option (never existed in the theme).
 - **Root `.md` files are published as pages** by Jekyll. `JOURNAL.md` and `CLAUDE.md` are in `_config.yml`'s `exclude` list; any new non-site file at the root must be added there too.
 - Page front-matter parameters (`cover-img`, `readtime`, `thumbnail-img`, …) are documented in the upstream `README.md` under "Supported parameters".

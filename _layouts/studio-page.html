@@ -1,0 +1,13 @@
+---
+layout: studio
+---
+
+<div class="container document">
+  <header class="document-header">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.intro %}<p class="document-intro">{{ page.intro | escape }}</p>{% endif %}
+  </header>
+  <div class="document-copy">
+    {{ content }}
+  </div>
+</div>

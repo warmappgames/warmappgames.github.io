@@ -11,3 +11,9 @@
 - Local build verification impossible: system Ruby 2.6 too old (ffi needs ≥ 3.0), no rbenv/asdf/brew ruby, Docker daemon down. Verification plan: upstream's CI workflow (`.github/workflows/ci.yml`, Ruby 3.3) builds the site on every push.
 - Push initially blocked: keychain + gh only had GitHub account `rus89` (no write access, 403). Milan added the warmappgames account to gh and skipped the PR: merged sync-upstream to master locally (fast-forward) and pushed directly. Push needs a one-off credential override because osxkeychain still returns rus89 first: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin master` with warmappgames as gh's active account.
 - Verified after push: Pages build succeeded, fork shows 0 behind / 26 ahead of upstream, live home page serves the new theme with no posts list, navbar/carousel intact, policy pages 200 (via normal trailing-slash 301).
+
+## 2026-11-30 — WarmApp Games site redesign
+
+- Built the homepage around Tunnel Rush Mania and its Google Play listing. Reused the game's art and encoded the screenshot gallery as WebP.
+- Added the shared studio layout, game support link, public studio profile, and branded 404. Excluded theme demo posts from the build.
+- Based the work on the latest remote `master` to retain the September 2026 policy text, the current `app-ads.txt`, and Google site verification. The public legal routes keep their original permalinks.
