@@ -17,3 +17,8 @@
 - Built the homepage around Tunnel Rush Mania and its Google Play listing. Reused the game's art and encoded the screenshot gallery as WebP.
 - Added the shared studio layout, game support link, public studio profile, and branded 404. Excluded theme demo posts from the build.
 - Based the work on the latest remote `master` to retain the September 2026 policy text, the current `app-ads.txt`, and Google site verification. The public legal routes keep their original permalinks.
+
+## 2026-11-30 — Beautiful Jekyll upstream checks
+
+- Fetched `daattali/beautiful-jekyll` at `7286eb8`. The only missing commit removes an inactive sponsor from the upstream README.
+- Added a weekly and on-demand upstream check. It opens one pull request for review and leaves the production merge to a maintainer. Keep upstream ancestry by merging with a merge commit.

@@ -33,7 +33,24 @@ Before pushing, cheap local checks: `ruby -ryaml -e 'YAML.load_file("_config.yml
   ```
 - Milan pushes directly to `master` in this repo (no PR flow) — remember each push is a production deploy.
 - If a PR is ever needed: `gh pr create` here defaults to targeting the parent repo (daattali/beautiful-jekyll). Always pass `--repo warmappgames/warmappgames.github.io`.
-- The `upstream` remote points at daattali/beautiful-jekyll. Syncing = `git merge upstream/master`; expect conflicts only in `_config.yml` and any customized layout.
+
+## Sync Beautiful Jekyll
+
+[Check Beautiful Jekyll upstream](https://github.com/warmappgames/warmappgames.github.io/actions/workflows/beautiful-jekyll-sync.yml) runs Mondays at 07:23 UTC. Use **Run workflow** on the same page to check immediately. It opens at most one review PR from the upstream branch when commits are missing. GitHub may request approval before running checks on that PR.
+
+Review the current upstream changes and CI results before merging. Use **Create a merge commit** so later checks can see the upstream commits in this fork's history. Merging into `master` deploys the site. GitHub can disable the schedule after 60 days without activity. Re-enable it from the workflow page as needed.
+
+For a local sync or to resolve conflicts, start from an up-to-date `master` with a clean working tree:
+
+```bash
+git switch master
+git pull --ff-only origin master
+git fetch upstream master
+git switch -c codex/sync-beautiful-jekyll
+git merge upstream/master
+```
+
+Keep the WarmApp-specific settings in `_config.yml` when resolving conflicts. Run the build checks above before merging the task branch.
 
 ## Architecture: theme vs. content
 

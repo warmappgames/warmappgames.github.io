@@ -1,0 +1,57 @@
+name: Check Beautiful Jekyll upstream
+
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: beautiful-jekyll-sync
+
+jobs:
+  check:
+    if: github.repository == 'warmappgames/warmappgames.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      UPSTREAM_HEAD: daattali:master
+    steps:
+      - name: Open a review PR if upstream is ahead
+        shell: bash
+        run: |
+          summary() {
+            printf '%s\n' "$1" | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+
+          repository="repos/$GITHUB_REPOSITORY"
+          missing=$(gh api "$repository/compare/$GITHUB_REPOSITORY_OWNER:$BASE_BRANCH...$UPSTREAM_HEAD" --jq '.ahead_by')
+          if [[ ! "$missing" =~ ^[0-9]+$ ]]; then
+            echo "::error::GitHub returned an invalid upstream commit count."
+            exit 1
+          fi
+          if (( missing == 0 )); then
+            summary "The fork already includes all Beautiful Jekyll upstream commits."
+            exit 0
+          fi
+
+          existing=$(gh api --method GET "$repository/pulls" \
+            -f state=open -f base="$BASE_BRANCH" -f head="$UPSTREAM_HEAD" \
+            --jq '.[0].html_url // empty')
+          if [[ -n "$existing" ]]; then
+            summary "Review the existing upstream sync PR at $existing"
+            exit 0
+          fi
+
+          pr_url=$(gh api --method POST "$repository/pulls" \
+            -f title="Sync Beautiful Jekyll upstream" \
+            -f head="$UPSTREAM_HEAD" -f base="$BASE_BRANCH" \
+            -F maintainer_can_modify=false \
+            -f body="Review the upstream changes and verify the Jekyll build. Use a merge commit to retain upstream history. Merging into $BASE_BRANCH deploys the site." \
+            --jq '.html_url')
+          summary "Opened an upstream sync PR at $pr_url"
