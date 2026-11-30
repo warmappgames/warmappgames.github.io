@@ -22,9 +22,6 @@ brightcom.com, 23120, RESELLER
 dauup.com, 34222, RESELLER, 4daba13e2b0dfd9
 indexexchange.com, 214183, RESELLER, 50b1c356f2c5c8fc
 lunamedia.io, 2fdb16a1-5025-4c41-9b17-e01e47ebc8b4, RESELLER, 524ecb396915caaf
-media.net, 8cuh46n56, RESELLER
-media.net, 8cuuq286l, RESELLER
-media.net, 8cusc3uj7, RESELLER
 media.net, 8cu675n41, RESELLER
 ogury.com, 065d4ff5-a269-44be-9634-9d4d7af2dfc3, RESELLER
 playwire.com, 1018531, RESELLER
@@ -47,9 +44,6 @@ anzu.io, 691e95644e633a6eee2567ee, RESELLER
 bid-matrix.com, f2c71a45ea149366, RESELLER
 bluexad.ai, 1996418805747683328, RESELLER
 start.io, 197760873, RESELLER
-themediagrid.com, falino, RESELLER, 9fac4a4a87c2a44f
-themediagrid.com, b8n9yh, RESELLER, 35d5010d7789b49d
-themediagrid.com, jvhg38, RESELLER, 9fac4a4a87c2a44f
 triplelift.com, 14594, RESELLER, 6c33edb13117fd86
 triplelift.com, 14705, RESELLER, 6c33edb13117fd86
 triplelift.com, 14127, RESELLER, 6c33edb13117fd86
@@ -92,7 +86,6 @@ pubmatic.com, 161151, RESELLER, 5d62403b186f2ace
 sharethrough.com, 3713, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 5828, RESELLER, d53b998a7bd4ecd2
 sharethrough.com, 4568, RESELLER, d53b998a7bd4ecd2
-sharethrough.com, uvcax8il, RESELLER, d53b998a7bd4ecd12
 undertone.com, 4108, RESELLER
 videoheroes.tv, 212499, RESELLER, 064bc410192443d8
 loopme.com, 20775, RESELLER, 6c8d5f95897a5a3b

@@ -32,3 +32,8 @@
 
 - Beautiful Jekyll CI checks `app-ads.txt` when the file or its validation changes. Malformed records and exact duplicates fail the check. Capitalization-only matches get line-numbered review warnings because account identifiers can be case-sensitive.
 - The baseline contains 169 seller records, zero exact duplicates, and nine capitalization-only groups. The published seller records were kept as supplied.
+
+## 2026-11-30 — Confirmed app-ads.txt seller spellings
+
+- Kept the seven exact seller IDs listed in the Media.net, The MediaGrid, and Sharethrough registries and removed their lowercase alternatives.
+- Kept both spellings of Media.net `8cu675n41` / `8CU675N41` and TripleLift `14705-eb` / `14705-EB` pending partner confirmation. Neither pair matched the corresponding seller registry.
