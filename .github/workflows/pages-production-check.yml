@@ -1,0 +1,41 @@
+name: Check Pages production
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Verify production URLs
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the production checker
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+
+      - name: Get app-ads.txt from the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          path: deployed
+          sparse-checkout: /app-ads.txt
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Check the live site
+        env:
+          PAGES_RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          printf 'Pages deployment: %s\n' "$PAGES_RUN_URL"
+          bash .github/scripts/check-production.sh https://warmappgames.github.io deployed/app-ads.txt

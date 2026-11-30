@@ -22,3 +22,8 @@
 
 - Fetched `daattali/beautiful-jekyll` at `7286eb8`. The only missing commit removes an inactive sponsor from the upstream README.
 - Added a weekly and on-demand upstream check. It opens one pull request for review and leaves the production merge to a maintainer. Keep upstream ancestry by merging with a merge commit.
+
+## 2026-11-30 — Production checks after Pages deploys
+
+- GitHub Pages publishes from the root of `master`. Its registered workflow name is `pages-build-deployment`. The production check listens for successful completion of that workflow on `master`.
+- The check makes live GET requests for the homepage, both legal pages, `app-ads.txt` and a missing URL. It verifies the branded 404 and compares the served ads file with the deployed commit. GitHub Actions annotates every failure with the requested URL and observed response.
