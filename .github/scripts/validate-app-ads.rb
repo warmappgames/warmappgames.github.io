@@ -13,7 +13,7 @@ def valid_domain?(domain)
   hostname = domain.sub(/\.$/, '')
   labels = hostname.split('.', -1)
   hostname.ascii_only? && hostname.bytesize <= 253 && labels.length >= 2 &&
-    !hostname.match?(/\A[0-9.]+\z/) &&
+    !labels.last.match?(/\A[0-9]+\z/) &&
     labels.all? { |label| label.match?(/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/i) }
 end
 

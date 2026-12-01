@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read
 
 jobs:
   check:
@@ -35,7 +36,9 @@ jobs:
 
       - name: Check the live site
         env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
           PAGES_RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: |
           printf 'Pages deployment: %s\n' "$PAGES_RUN_URL"
-          bash .github/scripts/check-production.sh https://warmappgames.github.io deployed/app-ads.txt
+          python3 .github/scripts/check_active_pages.py bash .github/scripts/check-production.sh https://warmappgames.github.io deployed/app-ads.txt

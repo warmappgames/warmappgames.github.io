@@ -41,3 +41,8 @@
 ## 2026-12-01 — Check the generated site in CI
 
 - Build the Jekyll 3 and 4 appraisals in separate directories. Check each generated homepage, both legal pages, the studio stylesheet, and local homepage image sources before uploading the Jekyll 4 artifact.
+
+## 2026-12-01 — Production and ads validator review fixes
+
+- Check the triggering Pages deployment's state before probing and again before publishing any failure. An inactive deployment gets a skip message. Current deployments retain the original probe results.
+- Reject all-numeric final domain labels in `app-ads.txt`. Numeric labels earlier in a domain and seller account capitalization remain valid.
