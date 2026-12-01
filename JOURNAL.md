@@ -37,3 +37,7 @@
 
 - Kept the seven exact seller IDs listed in the Media.net, The MediaGrid, and Sharethrough registries and removed their lowercase alternatives.
 - Kept both spellings of Media.net `8cu675n41` / `8CU675N41` and TripleLift `14705-eb` / `14705-EB` pending partner confirmation. Neither pair matched the corresponding seller registry.
+
+## 2026-12-01 — Check the generated site in CI
+
+- Build the Jekyll 3 and 4 appraisals in separate directories. Check each generated homepage, both legal pages, the studio stylesheet, and local homepage image sources before uploading the Jekyll 4 artifact.

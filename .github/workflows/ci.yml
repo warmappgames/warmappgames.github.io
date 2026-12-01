@@ -30,9 +30,19 @@ jobs:
         run: |
           echo "---" > _config_ci.yml
           echo "baseurl: ${{ steps.configure-pages.outputs.base_path }}" >> _config_ci.yml
-      - name: Build site
+      - name: Test the generated-site checker
+        run: python3 .github/scripts/test_check_generated_site.py
+      - name: Build and check both Jekyll versions
         env:
           JEKYLL_ENV: production
-        run: bundle exec appraisal jekyll build --future --config _config_ci.yml,_config.yml
+          SITE_URL: ${{ steps.configure-pages.outputs.base_url }}
+        run: |
+          for appraisal in jekyll-3 jekyll-4; do
+            destination="$RUNNER_TEMP/$appraisal"
+            bundle exec appraisal "$appraisal" jekyll build --future --config _config_ci.yml,_config.yml --destination "$destination"
+            python3 .github/scripts/check-generated-site.py "$destination" "$SITE_URL"
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/jekyll-4
