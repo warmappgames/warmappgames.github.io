@@ -38,6 +38,13 @@ class PagesDeploymentTest(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("probe-diagnostic", output)
 
+    def test_final_lookup_error_preserves_probe_failure(self):
+        log = io.StringIO()
+        with patch.object(pages, "deployment_state", side_effect=["ACTIVE", OSError("unavailable")]):
+            with redirect_stdout(log), self.assertRaises(OSError):
+                pages.check_deployment(["sh", "-c", "echo probe-diagnostic; exit 1"])
+        self.assertIn("probe-diagnostic", log.getvalue())
+
     def test_finds_triggering_run_among_redeployments_of_one_commit(self):
         url = "https://github.com/my/repo/actions/runs/123"
         response = [{"data": {"repository": {"object": {"deployments": {"nodes": nodes}}}}}

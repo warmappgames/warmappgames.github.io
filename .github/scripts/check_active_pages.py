@@ -38,7 +38,7 @@ def deployment_state():
             log_url = status.get("logUrl") or ""
             if log_url == run_url or log_url.startswith(run_url + "/"):
                 return deployment["state"]
-    sys.exit(f"Cannot identify the github-pages deployment for {run_url} ({sha}).")
+    raise RuntimeError(f"Cannot identify the github-pages deployment for {run_url} ({sha}).")
 
 
 def check_deployment(command):
@@ -47,9 +47,15 @@ def check_deployment(command):
         return 0
     # Hold Actions annotations until we know the failed probe still applies.
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    if result.returncode and deployment_state() == "INACTIVE":
-        print("Pages deployment was superseded during the production check.")
-        return 0
+    if result.returncode:
+        try:
+            state = deployment_state()
+        except Exception:
+            print(result.stdout, end="", flush=True)
+            raise
+        if state == "INACTIVE":
+            print("Pages deployment was superseded during the production check.")
+            return 0
     print(result.stdout, end="")
     return result.returncode
 
